@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Hospital Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2><i class="fas fa-heartbeat"></i> MediCare</h2>
+
+        <ul>
+            <li class="active" onclick="showPage('dashboard')">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </li>
+
+            <li onclick="showPage('patients')">
+                <i class="fas fa-user-injured"></i> Patients
+            </li>
+
+            <li onclick="showPage('doctors')">
+                <i class="fas fa-user-md"></i> Doctors
+            </li>
+
+            <li onclick="showPage('appointments')">
+                <i class="fas fa-calendar-check"></i> Appointments
+            </li>
+
+            <li onclick="showPage('staff')">
+                <i class="fas fa-users"></i> Staff
+            </li>
+
+            <li onclick="showPage('pharmacy')">
+                <i class="fas fa-pills"></i> Pharmacy
+            </li>
+
+            <li onclick="showPage('billing')">
+                <i class="fas fa-file-invoice-dollar"></i> Billing
+            </li>
+
+            <li onclick="showPage('reports')">
+                <i class="fas fa-chart-bar"></i> Reports
+            </li>
+        </ul>
+
+        <div class="logout" onclick="alert('Logout feature requires authentication.')">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </div>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h2>Hospital Management System</h2>
+                <p>Welcome to MediCare Hospital Dashboard</p>
+            </div>
+
+            <div class="profile">
+                <i class="fas fa-bell"></i>
+                <img src="https://via.placeholder.com/40" alt="Admin">
+                <span>Admin</span>
+            </div>
+        </header>
+
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="page active-page">
+
+            <h2>Dashboard Overview</h2>
+
+            <div class="cards">
+
+                <div class="card blue">
+                    <i class="fas fa-user-injured"></i>
+                    <h3>Total Patients</h3>
+                    <h1 id="patientCount">1250</h1>
+                </div>
+
+                <div class="card green">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Total Doctors</h3>
+                    <h1>45</h1>
+                </div>
+
+                <div class="card orange">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Appointments</h3>
+                    <h1>86</h1>
+                </div>
+
+                <div class="card purple">
+                    <i class="fas fa-bed"></i>
+                    <h3>Available Beds</h3>
+                    <h1>32</h1>
+                </div>
+
+            </div>
+
+            <div class="content-box">
+                <h2>Recent Appointments</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Ali Khan</td>
+                            <td>Dr. Ahmed</td>
+                            <td>26 Dec 2026</td>
+                            <td><span class="status approved">Approved</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Fatima</td>
+                            <td>Dr. Sara</td>
+                            <td>26 Dec 2026</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Usman</td>
+                            <td>Dr. Bilal</td>
+                            <td>27 Dec 2026</td>
+                            <td><span class="status approved">Approved</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- Patients -->
+        <section id="patients" class="page">
+
+            <h2>Patient Management</h2>
+
+            <div class="content-box">
+                <h3>Add New Patient</h3>
+
+                <form id="patientForm">
+                    <input type="text" id="pname" placeholder="Patient Name" required>
+
+                    <input type="number" id="page" placeholder="Age" min="0" required>
+
+                    <select id="pgender" required>
+                        <option value="">Select Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+
+                    <input type="tel" id="phone" placeholder="Phone Number" required>
+
+                    <input type="text" id="disease" placeholder="Disease" required>
+
+                    <button type="submit">Add Patient</button>
+                </form>
+            </div>
+
+            <div class="content-box">
+                <h3>Patient Records</h3>
+
+                <input type="text" id="patientSearch"
+                placeholder="Search patients..." oninput="searchPatients()">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Phone</th>
+                            <th>Disease</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="patientTable">
+                        <tr>
+                            <td>Ali Khan</td>
+                            <td>25</td>
+                            <td>Male</td>
+                            <td>03001234567</td>
+                            <td>Fever</td>
+                            <td>Sample Record</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- Doctors -->
+        <section id="doctors" class="page">
+
+            <h2>Doctor Management</h2>
+
+            <div class="cards">
+
+                <div class="content-box doctor">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Dr. Ahmed</h3>
+                    <p>Cardiologist</p>
+                    <p>Available</p>
+                </div>
+
+                <div class="content-box doctor">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Dr. Sara</h3>
+                    <p>Neurologist</p>
+                    <p>Available</p>
+                </div>
+
+                <div class="content-box doctor">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Dr. Bilal</h3>
+                    <p>Surgeon</p>
+                    <p>Available</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Appointments -->
+        <section id="appointments" class="page">
+
+            <h2>Appointment Management</h2>
+
+            <div class="content-box">
+                <form id="appointmentForm">
+
+                    <input type="text" id="aname"
+                    placeholder="Patient Name" required>
+
+                    <select id="adoctor" required>
+                        <option value="">Select Doctor</option>
+                        <option>Dr. Ahmed</option>
+                        <option>Dr. Sara</option>
+                        <option>Dr. Bilal</option>
+                    </select>
+
+                    <input type="date" id="adate" required>
+
+                    <input type="time" id="atime" required>
+
+                    <button type="submit">Book Appointment</button>
+
+                </form>
+            </div>
+
+            <div class="content-box">
+                <h3>Appointment Records</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="appointmentTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- Staff -->
+        <section id="staff" class="page">
+            <h2>Staff Management</h2>
+
+            <div class="content-box">
+                <h3>Hospital Staff</h3>
+
+                <table>
+                    <tr>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Position</th>
+                    </tr>
+
+                    <tr>
+                        <td>Usman Khan</td>
+                        <td>Emergency</td>
+                        <td>Nurse</td>
+                    </tr>
+
+                    <tr>
+                        <td>Ayesha</td>
+                        <td>Reception</td>
+                        <td>Receptionist</td>
+                    </tr>
+
+                    <tr>
+                        <td>Hamza</td>
+                        <td>Pharmacy</td>
+                        <td>Pharmacist</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- Pharmacy -->
+        <section id="pharmacy" class="page">
+            <h2>Pharmacy Management</h2>
+
+            <div class="content-box">
+                <h3>Medicine Inventory</h3>
+
+                <table>
+                    <tr>
+                        <th>Medicine</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                    </tr>
+
+                    <tr>
+                        <td>Paracetamol</td>
+                        <td>500</td>
+                        <td>Rs. 50</td>
+                        <td>Available</td>
+                    </tr>
+
+                    <tr>
+                        <td>Vitamin C</td>
+                        <td>200</td>
+                        <td>Rs. 100</td>
+                        <td>Available</td>
+                    </tr>
+
+                    <tr>
+                        <td>Antibiotics</td>
+                        <td>10</td>
+                        <td>Rs. 250</td>
+                        <td>Low Stock</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- Billing -->
+        <section id="billing" class="page">
+
+            <h2>Billing Management</h2>
+
+            <div class="content-box">
+                <h3>Generate Bill</h3>
+
+                <form id="billingForm">
+
+                    <input type="text" id="billPatient"
+                    placeholder="Patient Name" required>
+
+                    <input type="number" id="billAmount"
+                    placeholder="Amount (Rs.)" min="1" required>
+
+                    <button type="submit">Generate Bill</button>
+
+                </form>
+
+                <div id="billResult"></div>
+            </div>
+
+        </section>
+
+
+        <!-- Reports -->
+        <section id="reports" class="page">
+
+            <h2>Hospital Reports</h2>
+
+            <div class="cards">
+
+                <div class="card blue">
+                    <h3>Patient Report</h3>
+                    <h1>1250</h1>
+                    <p>Total Registered Patients</p>
+                </div>
+
+                <div class="card green">
+                    <h3>Doctor Report</h3>
+                    <h1>45</h1>
+                    <p>Total Doctors</p>
+                </div>
+
+                <div class="card orange">
+                    <h3>Appointment Report</h3>
+                    <h1>86</h1>
+                    <p>Total Appointments</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 MediCare Hospital Management System | All Rights Reserved</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
